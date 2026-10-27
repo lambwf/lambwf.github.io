@@ -1,6 +1,5 @@
-"0","
-cat(""<div class='text-container'>"")
-"
+"0",""
+"0","cat(""<div class='text-container'>"")"
 "1","<div class='text-container'>"
 "0","cat(""<h1>Selected publications</h1>"")"
 "1","<h1>Selected publications</h1>"
@@ -46,3 +45,155 @@ cat(""<div class='text-container'>"")
 "0","  )"
 "0","}"
 "0",""
+"0","grouped_publications <- publications %>%"
+"0","  group_by(year) %>%"
+"0","  arrange(desc(urldate)) %>% "
+"0","  summarise(formatted_entries = paste("
+"0","    mapply("
+"0","      format_publications,"
+"0","      author,"
+"0","      editor,"
+"0","      year,"
+"0","      title,"
+"0","      journal,"
+"0","      volume,"
+"0","      number,"
+"0","      pages,"
+"0","      doi,"
+"0","      bibtype,"
+"0","      booktitle,"
+"0","      SIMPLIFY = FALSE"
+"0","    ),"
+"0","    collapse = ""\n"""
+"0","  )) %>% "
+"0","  arrange(desc(year))"
+"0",""
+"0","for (i in seq_len(nrow(grouped_publications))) {"
+"0","  # Print the year in bold"
+"0","  cat(paste0(""<p><strong>"", grouped_publications$year[i], ""</strong></p>\n""))"
+"0","  # Print the publications for that year"
+"0","  cat(grouped_publications$formatted_entries[i], ""\n"")"
+"0","}"
+"1","<p><strong>2026</strong></p>
+"
+"1","<p>Piers M. Forster, Tristram Walsh, Chris Smith, William F. Lamb, Robin Lamboll, et al. (2026). <i>Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence.</i> Earth System Science Data, 18(6): 3889--3933. https://doi.org/10.5194/essd-18-3889-2026</p>
+<p>Morgan Edwards, Oliver Geden, Matthew J. Gidden, William F. Lamb, Jan C. Minx, et al. (2026). <i>The State of Carbon Dioxide Removal - 3rd Edition.</i> https://doi.org/10.17605/OSF.IO/ZRD65</p>
+<p>William F. Lamb, Robbie M. Andrew, Matthew Jones, Zebedee Nicholls, Glen P. Peters, et al. (2026). <i>Differences in anthropogenic greenhouse gas emissions estimates explained.</i> Earth System Science Data, 18(4): 2549--2572. https://doi.org/10.5194/essd-18-2549-2026</p>
+<p>Matthew J. Gidden, Gaurav Ganti, William F. Lamb, Andy Reisinger, Saphira Rekker. (2026). <i>Responsibility for emissions and mitigation capability should guide use of carbon removal offsets.</i> One Earth, 9(3): 101654. https://doi.org/10.1016/j.oneear.2026.101654</p>
+<p>Shonali Pachauri, Elina Brutschin, Mathew J. Gidden, Tomoko Hasegawa, Mohamad Hejazi, et al. (2026). <i>Advancing representations of equity and justice in climate mitigation futures.</i> PLOS Climate, 5(2): e0000763. https://doi.org/10.1371/journal.pclm.0000763</p>
+<p>Daniel Ospina, Paula Mirazo, Richard P. Allan, Smriti Basnett, Ana Bastos, et al. (2026). <i>Ten new insights in climate science 2025.</i> Global Sustainability, 9: e6. https://doi.org/10.1017/sus.2025.10043</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2025</strong></p>
+"
+"1","<p>William F. Lamb, Maisa J. Mattila. (2025). <i>Intent in climate delay discourses.</i> Global Sustainability, 8: e44. https://doi.org/10.1017/sus.2025.10031</p>
+<p>UNEP. (2025). <i>Emissions Gap Report 2025: Off Target - Continued Collective inaction puts Global Temperature Goal at Risk.</i> https://doi.org/10.59117/20.500.11822/48854</p>
+<p>Clea Schumer, Sophie Boehm, Joel Jaeger, Kelly Levin, Raychel Santo, et al. (2025). <i>State of Climate Action 2025.</i> https://doi.org/10.46830/wrirpt.25.00006</p>
+<p>William F. Lamb, Carley C. Reynolds, Morgan Edwards, Steve Smith, Matthew Gidden, et al. (2025). <i>Carbon dioxide removal in the G20 pledges: limited and lacking credibility.</i> https://doi.org/10.17605/OSF.IO/X8U9M</p>
+<p>William F. Lamb, Sean Low, Leo-Michael Gordon, Maisa Mattila. (2025). <i>How are oil and gas firms integrating carbon dioxide removal into their climate strategies?.</i> Energy Research \& Social Science, 127: 104237. https://doi.org/10.1016/j.erss.2025.104237</p>
+<p>Simon Montfort, Max Callaghan, Felix Creutzig, William F. Lamb, Chenxi Lu, et al. (2025). <i>Systematic global stocktake of over 50,000 urban climate change studies.</i> Nature Cities, 2(7): 613--625. https://doi.org/10.1038/s44284-025-00260-8</p>
+<p>Piers M. Forster, Chris Smith, Tristram Walsh, William F. Lamb, Robin Lamboll, et al. (2025). <i>Indicators of Global Climate Change 2024: annual update of key indicators of the state of the climate system and human influence.</i> Earth System Science Data, 17(6): 2641--2680. https://doi.org/10.5194/essd-17-2641-2025</p>
+<p>Simon Montfort, Lukas Fesenfeld, Karin Ingold, William F. Lamb, Marina Andrijevic. (2025). <i>Political enablers of ambitious climate policies: a framework and thematic review.</i> npj Climate Action, 4(1): 14. https://doi.org/10.1038/s44168-024-00206-1</p>
+<p>Max Callaghan, Lucy Banisch, Niklas Doebbeling-Hildebrandt, Duncan Edmondson, Christian Flachsland, et al. (2025). <i>Machine learning map of climate policy literature reveals disparities between scientific attention, policy density, and emissions.</i> npj Climate Action, 4(1): 7. https://doi.org/10.1038/s44168-024-00196-0</p>
+<p>Rosa Maria Roman-Cuesta, Michel Den Elzen, Zuelclady Araujo, Nicklas Forsell, William F. Lamb, et al. (2025). <i>Land remains a blind spot in tracking progress under the Paris Agreement due to lack of data comparability.</i> Communications Earth \& Environment, 6(598): https://doi.org/https://doi.org/10.1038/s43247-025-02494-9</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2024</strong></p>
+"
+"1","<p>William F. Lamb, Thomas Gasser, Rosa M. Roman-Cuesta, Giacomo Grassi, Matthew J. Gidden, et al. (2024). <i>Current national proposals are off track to meet carbon dioxide removal needs.</i> Nature Climate Change, 14(6): 555--556. https://doi.org/10.1038/s41558-024-01993-5</p>
+<p>Jan C Minx, Jerome Hilaire, Finn Müller-Hansen, Gregory Nemet, Francesca Diluiso, et al. (2024). <i>Coal transitions—part 2: phase-out dynamics in global long-term mitigation scenarios.</i> Environmental Research Letters, 19(3): 033002. https://doi.org/10.1088/1748-9326/ad24cd</p>
+<p>William F Lamb, Carl-Friedrich Schleussner, Giacomo Grassi, Stephen M Smith, Matthew J Gidden, et al. (2024). <i>Countries need to provide clarity on the role of carbon dioxide removal in their climate pledges.</i> Environmental Research Letters, 19(12): 121001. https://doi.org/10.1088/1748-9326/ad91c7</p>
+<p>Gaurav Ganti, Thomas Gasser, Mai Bui, Oliver Geden, William F. Lamb, et al. (2024). <i>Evaluating the near- and long-term role of carbon dioxide removal in meeting global climate objectives.</i> Communications Earth \& Environment, 5(1): 377. https://doi.org/10.1038/s43247-024-01527-z</p>
+<p>Piers M. Forster, Chris Smith, Tristram Walsh, William F. Lamb, Robin Lamboll, et al. (2024). <i>Indicators of Global Climate Change 2023: annual update of key indicators of the state of the climate system and human influence.</i> Earth System Science Data, 16(6): 2625--2658. https://doi.org/10.5194/essd-16-2625-2024</p>
+<p>Niklas Döbbeling-Hildebrandt, Klaas Miersch, Tarun M. Khanna, Marion Bachelet, Stephan B. Bruns, et al. (2024). <i>Systematic review and meta-analysis of ex-post evaluations on the effectiveness of carbon pricing.</i> Nature Communications, 15(1): 4147. https://doi.org/10.1038/s41467-024-48512-w</p>
+<p>William F. Lamb, Thomas Gasser, Rosa M. Roman-Cuesta, Giacomo Grassi, Matthew J. Gidden, et al. (2024). <i>The carbon dioxide removal gap.</i> Nature Climate Change, 14: 644--651. https://doi.org/10.1038/s41558-024-01984-6</p>
+<p>William F Lamb. (2024). <i>The size and composition of residual emissions in integrated assessment scenarios at net-zero CO2.</i> Environmental Research Letters, 19(044029): https://doi.org/10.1088/1748-9326/ad31db</p>
+<p>Steve M Smith, Oliver Geden, Matthew J Gidden, William F Lamb, Gregory F Nemet, et al. (2024). <i>The State of Carbon Dioxide Removal - 2nd Edition.</i> https://doi.org/10.17605/OSF.IO/F85QJ</p>
+<p>UNEP. (2024). <i>Emissions Gap Report 2024: No more hot air ... please! With a massive gap between rhetoric and reality, countries draft new climate commitments..</i> https://doi.org/10.59117/20.500. 11822/46404</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2023</strong></p>
+"
+"1","<p>Finn Müller-Hansen, Tim Repke, Chad M. Baum, Elina Brutschin, Max W. Callaghan, et al. (2023). <i>Attention, sentiments and emotions towards emerging climate technologies on Twitter.</i> Global Environmental Change, 83: 102765. https://doi.org/10.1016/j.gloenvcha.2023.102765</p>
+<p>UNEP. (2023). <i>Emissions Gap Report 2023: Broken Record – Temperatures hit new highs, yet world fails to cut emissions (again).</i> https://doi.org/10.59117/20.500.11822/43922</p>
+<p>Matthew J. Gidden, Thomas Gasser, Giacomo Grassi, Nicklas Forsell, Iris Janssens, et al. (2023). <i>Aligning climate scenarios to emissions inventories shifts global benchmarks.</i> Nature, 624: 102--108. https://doi.org/10.1038/s41586-023-06724-y</p>
+<p>Nicola Cerutti, William F Lamb, Monica Crippa, Adrian Leip, Efisio Solazzo, et al. (2023). <i>Food system emissions: a review of trends, drivers, and policy approaches, 1990–2018.</i> Environmental Research Letters, 18(7): 074030. https://doi.org/10.1088/1748-9326/acddfd</p>
+<p>Piers M. Forster, Christopher J. Smith, Tristram Walsh, William F. Lamb, Robin Lamboll, et al. (2023). <i>Indicators of Global Climate Change 2022: annual update of large-scale indicators of the state of the climate system and human influence.</i> Earth System Science Data, 15(6): 2295--2327. https://doi.org/10.5194/essd-15-2295-2023</p>
+<p>Steve M Smith, Oliver Geden, Gregory F Nemet, Matthew J Gidden, William F Lamb, et al. (2023). <i>The State of Carbon Dioxide Removal - 1st Edition.</i> </p>
+<p>Gregory F. Nemet, Matthew J. Gidden, Jenna Greene, Cameron Roberts, William F. Lamb, et al. (2023). <i>Near-term deployment of novel carbon removal to facilitate longer-term deployment.</i> Joule, 7(12): 2653--2659. https://doi.org/10.1016/j.joule.2023.11.001</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2022</strong></p>
+"
+"1","<p>Felix Creutzig, Leila Niamir, Xuemei Bai, Max Callaghan, Jonathan Cullen, et al. (2022). <i>Demand-side solutions to climate change mitigation consistent with high levels of well-being.</i> Nature Climate Change, 12(1): 36--46. https://doi.org/10.1038/s41558-021-01219-y</p>
+<p>Minal Pathak, Raphael Slade, Ramon Pichs-Madruga, Diana Urge-Vorsatz, Priyadarshi R. Shukla, et al. (2022). <i>Technical Summary.</i> Climate Change 2022: Mitigation of Climate Change. Contribution of Working Group III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.</p>
+<p>Shobhakar Dhakal, Jan C Minx, F. L. Toth, Amr Abdel-Aziz, Maria Josefina Figueroa Meza, et al. (2022). <i>Chapter 2: Emissions Trends and Drivers.</i> Climate Change 2022: Mitigation of Climate Change. Contribution of Working Group III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.</p>
+<p>Priyadarshi R. Shukla, Jim Skea, Raphael Slade, Alaa Al Khourdajie, Renée van Diemen, et al. (2022). <i>Summary for Policymakers.</i> Climate Change 2022: Mitigation of Climate Change. Contribution of Working Group III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.</p>
+<p>UNEP. (2022). <i>Emissions Gap Report 2022: The Closing Window — Climate crisis calls for rapid transformation of societies.</i> </p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2021</strong></p>
+"
+"1","<p>Doris Fuchs, Julia Steinberger, Elke Pirgmaier, William Lamb, Lina Brand-Correa, et al. (2021). <i>A corridors and power-oriented perspective on energy-service demand and needs satisfaction.</i> Sustainability: Science, Practice and Policy, 17(1): 162--172. https://doi.org/10.1080/15487733.2021.1912907</p>
+<p>Jefim Vogel, Julia K. Steinberger, Daniel W. O'Neill, William F. Lamb, Jaya Krishnakumar. (2021). <i>Socio-economic conditions for satisfying human needs at low energy use: An international analysis of social provisioning.</i> Global Environmental Change, 69: 102287. https://doi.org/10.1016/j.gloenvcha.2021.102287</p>
+<p>Francesca Diluiso, Paula Walk, Niccolò Manych, Nicola Cerutti, Vladislav Chipiga, et al. (2021). <i>Coal transitions—part 1: a systematic map and review of case study learnings from regional, national, and local coal phase-out experiences.</i> Environmental Research Letters, 16(11): 113003. https://doi.org/10.1088/1748-9326/ac1b58</p>
+<p>Jan C. Minx, William F. Lamb, Robbie M. Andrew, Josep G. Canadell, Monica Crippa, et al. (2021). <i>A comprehensive and synthetic dataset for global, regional, and national greenhouse gas emissions by sector 1970–2018 with an extension to 2019.</i> Earth System Science Data, 13(11): 5213--5252. https://doi.org/10.5194/essd-13-5213-2021</p>
+<p>William F. Lamb, Thomas Wiedmann, Julia Pongratz, Robbie Andrew, Monica Crippa, et al. (2021). <i>A review of trends and drivers of greenhouse gas emissions by sector from 1990 to 2018.</i> Environmental Research Letters, 16(7): 073005. https://doi.org/10.1088/1748-9326/abee4e</p>
+<p>William F. Lamb, Michael Grubb, Francesca Diluiso, Jan C. Minx. (2021). <i>Countries with sustained greenhouse gas emissions reductions: an analysis of trends and progress by sector.</i> Climate Policy, https://doi.org/10.1080/14693062.2021.1990831</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2020</strong></p>
+"
+"1","<p>William F. Lamb, Miklós Antal, Katharina Bohnenberger, Lina I. Brand-Correa, Finn Müller-Hansen, et al. (2020). <i>What are the social outcomes of climate policies? A systematic map and review of the ex-post literature.</i> Environmental Research Letters, 15(11): https://doi.org/10.1088/1748-9326/abc11f</p>
+<p>Julia K Steinberger, William F. Lamb, Marco Sakai. (2020). <i>Your money or your life? The carbon-development paradox.</i> Environmental Research Letters, 15(044016): https://doi.org/10.1088/1748-9326/ab7461</p>
+<p>Lina Brand-Correa, Giulio Mattioli, William F Lamb, Julia K Steinberger. (2020). <i>Understanding (and tackling) need satisfier escalation.</i> Sustainability: Science, Practice, and Policy, 16(1): https://doi.org/10.1080/15487733.2020.1816026</p>
+<p>William F Lamb, Giulio Mattioli, Sebastian Levi, J Timmons Roberts, Jan C Minx, et al. (2020). <i>Discourses of climate delay.</i> Global Sustainability, 3(e17): 1--5. https://doi.org/10.1017/sus.2020.13</p>
+<p>William F. Lamb, Jan C. Minx. (2020). <i>The political economy of national climate policy: Architectures of constraint and a typology of countries.</i> Energy Research and Social Science, 64: 101429. https://doi.org/10.1016/j.erss.2020.101429</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2019</strong></p>
+"
+"1","<p>Felix Creutzig, Steffen Lohrey, Xuemei Bai, Richard Dawson, Shobhakar Dhakal, et al. (2019). <i>Upscaling urban data science for global climate solutions.</i> Global Sustainability, 2(e2): 1--25. https://doi.org/10.1017/sus.2018.16</p>
+<p>William F Lamb, Felix Creutzig, Max W Callaghan, Jan C Minx. (2019). <i>Learning about urban climate solutions from case studies.</i> Nature Climate Change, (194): https://doi.org/10.1038/s41558-019-0440-x</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2018</strong></p>
+"
+"1","<p>Jan C Minx, William F Lamb, Max W Callaghan, Sabine Fuss, Jérôme Hilaire, et al. (2018). <i>Negative emissions—Part 1: Research landscape and synthesis.</i> Environmental Research Letters, 13(6): 063001. https://doi.org/10.1088/1748-9326/aabf9b</p>
+<p>Sabine Fuss, William F Lamb, Max W Callaghan, Jérôme Hilaire, Felix Creutzig, et al. (2018). <i>Negative emissions - Part 2: Costs, potentials and side effects.</i> Environmental Research Letters, 13(063002): https://doi.org/10.1088/1748-9326/aabf9f</p>
+<p>Felix Creutzig, Joyashree Roy, William F. Lamb, Inês M.L. Azevedo, Wandi Bruine de Bruin , et al. (2018). <i>Towards demand-side solutions for mitigating climate change.</i> Nature Climate Change, 8(April): 260--271. https://doi.org/10.1038/s41558-018-0121-1</p>
+<p>Gregory F Nemet, Max W Callaghan, Felix Creutzig, Sabine Fuss, Jens Hartmann, et al. (2018). <i>Negative emissions - Part 3: Innovation and upscaling.</i> Environmental Research Letters, 13(063003): https://doi.org/10.1088/1748-9326/aabff4</p>
+<p>Daniel W O'Neill, Andrew L Fanning, William F Lamb, Julia K Steinberger. (2018). <i>A good life for all within planetary boundaries.</i> Nature Sustainability, 1: 88--95. https://doi.org/10.1038/s41893-018-0021-4</p>
+<p>William F. Lamb, Max W. Callaghan, Felix Creutzig, Radhika Khosla, Jan C. Minx. (2018). <i>The literature landscape on 1.5°C Climate Change and Cities.</i> Current Opinion in Environmental Sustainability, 30: 26--34. https://doi.org/10.1016/j.cosust.2018.02.008</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2017</strong></p>
+"
+"1","<p>William F Lamb, Julia K Steinberger. (2017). <i>Human well-being and climate change mitigation.</i> Wiley Interdisciplinary Reviews: Climate Change, 8(6): 1--16. https://doi.org/10.1002/wcc.485</p>
+<p>Jan Christoph Minx, Max W Callaghan, William F Lamb, Jennifer Garard, Ottmar Edenhofer. (2017). <i>Learning about climate change solutions in the IPCC and beyond.</i> Environmental Science and Policy, 77: https://doi.org/10.1016/j.envsci.2017.05.014</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2016</strong></p>
+"
+"1","<p>William F. Lamb. (2016). <i>Which countries avoid carbon-intensive development?.</i> Journal of Cleaner Production, 131: 523--533. https://doi.org/10.1016/j.jclepro.2016.04.148</p>"
+"1"," "
+"1","
+"
+"1","<p><strong>2014</strong></p>
+"
+"1","<p>William F. Lamb, Julia K. Steinberger, Alice Bows-Larkin, Glen P. Peters, J. Timmons Roberts, et al. (2014). <i>Transitions in pathways of human development and carbon emissions.</i> Environmental Research Letters, 9(1): 1--9. https://doi.org/10.1088/1748-9326/9/1/014011</p>"
+"1"," "
+"1","
+"
+"0","cat(""</div>"")"
+"1","</div>"
